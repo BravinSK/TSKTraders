@@ -1,0 +1,34 @@
+{
+  "name": "delivery-partner-app",
+  "version": "1.0.0",
+  "description": "Complete MERN stack delivery partner web application",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run backend:dev\" \"npm run frontend:dev\"",
+    "backend:dev": "npm run dev --workspace=backend",
+    "frontend:dev": "npm run dev --workspace=frontend",
+    "backend:install": "npm install --workspace=backend",
+    "frontend:install": "npm install --workspace=frontend",
+    "install:all": "npm install && npm run backend:install && npm run frontend:install",
+    "seed": "npm run seed --workspace=backend",
+    "build": "npm run build --workspace=backend && npm run build --workspace=frontend",
+    "start": "concurrently \"npm run start --workspace=backend\" \"npm run start --workspace=frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "delivery",
+    "mern",
+    "nextjs",
+    "mongodb",
+    "express",
+    "react"
+  ],
+  "author": "Delivery App Team",
+  "license": "MIT"
+}
