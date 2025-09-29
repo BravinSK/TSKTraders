@@ -1,0 +1,8 @@
+{
+  "/page": "app/page.js",
+  "/auth/login/page": "app/auth/login/page.js",
+  "/customer/dashboard/page": "app/customer/dashboard/page.js",
+  "/admin/dashboard/page": "app/admin/dashboard/page.js",
+  "/driver/dashboard/page": "app/driver/dashboard/page.js",
+  "/store/dashboard/page": "app/store/dashboard/page.js"
+}
