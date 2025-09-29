@@ -1,6 +1,11 @@
 import axios, { AxiosInstance, AxiosError } from 'axios'
 import { API_ENDPOINTS } from './utils'
 
+// Demo mode for GitHub Pages
+const isDemoMode = process.env.NODE_ENV === 'production' && 
+                   typeof window !== 'undefined' && 
+                   window.location.hostname.includes('github.io')
+
 class ApiClient {
   private api: AxiosInstance
   private token: string | null = null
@@ -77,6 +82,29 @@ class ApiClient {
 
   // Auth API calls
   async login(email: string, password: string) {
+    // Demo mode for GitHub Pages
+    if (isDemoMode) {
+      // Return mock successful login for demo credentials
+      const demoUsers = {
+        'admin@demo.com': { role: 'admin', name: 'Admin User', email: 'admin@demo.com' },
+        'store@demo.com': { role: 'store', name: 'Store Manager', email: 'store@demo.com' },
+        'driver@demo.com': { role: 'driver', name: 'Driver User', email: 'driver@demo.com' },
+        'customer@demo.com': { role: 'customer', name: 'Customer User', email: 'customer@demo.com' }
+      }
+      
+      const user = demoUsers[email as keyof typeof demoUsers]
+      if (user && (password === 'Admin@123' || password === 'Store@123' || password === 'Driver@123' || password === 'Customer@123')) {
+        return {
+          success: true,
+          message: 'Login successful (Demo Mode)',
+          token: 'demo-token-' + Date.now(),
+          user: { ...user, _id: 'demo-id-' + user.role }
+        }
+      } else {
+        throw new Error('Invalid demo credentials')
+      }
+    }
+    
     const response = await this.api.post(API_ENDPOINTS.AUTH.LOGIN, {
       email,
       password,

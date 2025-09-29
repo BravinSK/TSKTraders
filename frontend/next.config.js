@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
+  trailingSlash: true,
+  basePath: '/TSKTraders',
+  assetPrefix: '/TSKTraders/',
   images: {
     domains: ['localhost'],
     unoptimized: true

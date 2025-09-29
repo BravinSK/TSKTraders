@@ -1,8 +1,10 @@
 {
-  "/page": "app/page.js",
-  "/auth/login/page": "app/auth/login/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/auth/register/page": "app/auth/register/page.js",
   "/customer/dashboard/page": "app/customer/dashboard/page.js",
+  "/auth/login/page": "app/auth/login/page.js",
   "/admin/dashboard/page": "app/admin/dashboard/page.js",
   "/driver/dashboard/page": "app/driver/dashboard/page.js",
+  "/page": "app/page.js",
   "/store/dashboard/page": "app/store/dashboard/page.js"
 }
